@@ -62,14 +62,14 @@ et classe `VieReelle` de `simulation.py`).
 | Accélération | 1 s réelle = 6 min simulées : une journée dure 4 min |
 | Saisons | le calendrier avance de 15 jours par journée simulée : une année dure environ 1 h 40. L'IHM peut écrire `HR_JOUR` pour sauter en hiver ou en été |
 | Courbe de charge type | tableau `PROFIL_HORAIRE` de 24 coefficients (part de la pointe, de 0 h à 23 h) : creux de nuit vers 4 h (0,45), pointe du matin vers 8-9 h (0,85), plateau de la journée, pointe du soir à 19 h (1,00). Entre deux heures, on interpole en ligne droite |
-| Saison | charge × 1 à la mi-janvier (chauffage électrique), × 0,6 à la mi-juillet |
-| Charge | 950 A × courbe type × saison, + un aléa lent de ± 50 A |
+| Saison | S = 0,8 + 0,2 × cos(2π × (jour − 15) / 365) : charge × 1 à la mi-janvier (chauffage électrique), × 0,6 à la mi-juillet |
+| Charge | 950 A × courbe type × saison, sans aléa |
 | Température | 12 °C − 9 °C en hiver (+ 9 °C en été), + 4 °C l'après-midi (affichage uniquement) |
-| U_HTB | 64 kV − 2 kV × courbe type, + aléa lent de ± 1 kV : plus haute la nuit, plus basse aux heures de pointe, toujours dans ± 5 % |
+| U_HTB | 64 kV − 2 kV × courbe type, + aléa lent de ± 1 kV (le seul aléa du modèle) : plus haute la nuit, plus basse aux heures de pointe, toujours dans ± 5 % |
 
 Ordres de grandeur : environ 950 A un soir de janvier à 19 h, 430 A une nuit
 d'hiver, 570 A un soir d'été et 260 A une nuit d'été. La chute k × I varie
-donc de 0,26 à 0,95 kV : il faut 3 à 4 manœuvres par jour, davantage en hiver
+donc de 0,26 à 0,95 kV : il faut 4 à 6 manœuvres par jour, davantage en hiver
 et à la montée du matin. Le 2e jour d'une simulation d'hiver, l'écart reste
 sous 3 % de la consigne (test `test_boucle_fermee_regulation_sur_deux_journees`).
 

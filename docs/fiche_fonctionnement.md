@@ -63,8 +63,8 @@ moins de spires en service au primaire.
 
 ### La « vie réelle » (interrupteur « Vie réelle » = 1, mode par défaut)
 
-**Charge = 950 A × courbe type de la journée × saison**, plus un aléa lent de
-± 50 A, et jamais moins de 100 A.
+**Charge = 950 A × courbe type de la journée × saison**, sans aléa (entre
+257 A une nuit d'été et 950 A un soir d'hiver).
 
 Courbe type (part de la pointe, heure par heure ; entre deux heures, on
 interpole en ligne droite) :
@@ -75,11 +75,11 @@ interpole en ligne droite) :
 
 | Élément | Règle |
 |---|---|
-| Saison | × 1 à la mi-janvier (chauffage électrique), × 0,6 à la mi-juillet, variation en cosinus |
-| U_HTB | 64 kV − 2 kV × courbe type, ± 1 kV d'aléa lent : plus haute la nuit, plus basse aux heures de pointe (environ 61 à 64 kV, dans ± 5 %) |
+| Saison | S = 0,8 + 0,2 × cos(2π × (jour − 15) / 365) : × 1 à la mi-janvier (chauffage électrique), × 0,6 à la mi-juillet |
+| U_HTB | 64 kV − 2 kV × courbe type, ± 1 kV d'aléa lent (le seul aléa du modèle) : plus haute la nuit, plus basse aux heures de pointe (environ 61 à 64 kV, dans ± 5 %) |
 | Température | 12 °C − 9 °C en hiver (+ 9 °C en été), + 4 °C à 15 h et − 4 °C à 3 h. Elle sert à l'affichage, pas au calcul de la charge |
 
-Ordres de grandeur calculés avec le modèle (sans l'aléa) :
+Ordres de grandeur calculés avec le modèle (U_HTB sans son aléa) :
 
 | | 4 h | 9 h | 15 h | 19 h |
 |---|---|---|---|---|
@@ -187,12 +187,13 @@ Seuils de la scène « vie réelle » :
 ## 5. Ce qu'on observe
 
 Chiffres obtenus en faisant tourner l'automate et la simulation ensemble, sans réseau.
+Ils varient un peu d'un essai à l'autre à cause de l'aléa sur U_HTB.
 
 | Situation | Résultat |
 |---|---|
 | Démarrage (15 janvier, 6 h) | U_HTA ≈ 19,4 kV, sous la bande. Après T1, la prise monte, puis environ une prise toutes les 10 s (T2 + manœuvre). Elle atteint environ 14 vers midi |
-| 2e journée d'hiver (calendrier bloqué au 15 janvier) | 4 manœuvres, prises 13 à 15, écart maximal 2,3 % (0,48 kV) à la montée de la charge du matin |
-| 2e journée d'été (calendrier bloqué au 15 juillet) | 4 manœuvres, prises 12 à 14, écart maximal 2,0 % (0,40 kV) |
+| 2e journée d'hiver (calendrier bloqué au 15 janvier) | environ 6 manœuvres, prises 13 à 16, écart maximal 2,6 % (0,54 kV) à la montée de la charge du matin |
+| 2e journée d'été (calendrier bloqué au 15 juillet) | environ 4 manœuvres, prises 12 à 14, écart maximal 2,3 % (0,47 kV) |
 | Test automatique de boucle fermée | le 2e jour, l'écart reste **sous 3 %** de la consigne |
 
 L'écart dépasse la bande morte (1 %) quand la charge monte vite : il faut

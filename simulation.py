@@ -108,15 +108,14 @@ class VieReelle:
 
     Deux cycles se superposent : le jour (courbe de charge type, avec ses
     pointes du matin et du soir) et l'année (charge forte en hiver à cause du
-    chauffage électrique, faible en été). On y ajoute un petit aléa lent
-    (marche aléatoire) pour que deux journées ne soient pas identiques.
+    chauffage électrique, faible en été). Un aléa lent (marche aléatoire) sur
+    la tension du réseau HTB rend chaque journée différente.
     """
 
     def __init__(self, heure=6.0, jour=15):
         self.heure = heure          # heure simulée (0 à 24)
         self.jour = jour            # jour de l'année (1 à 365)
         self.alea_htb = 0.0         # entre -1 et +1
-        self.alea_charge = 0.0
         self.u_htb = U_HTB_NOMINALE
         self.i_charge = 500.0
         self.temperature = 10.0
@@ -130,12 +129,11 @@ class VieReelle:
             self.jour = (self.jour - 1 + JOURS_PAR_JOUR) % 365 + 1
         # L'aléa se promène lentement entre -1 et +1
         self.alea_htb = max(-1, min(1, self.alea_htb + random.uniform(-1, 1) * 0.05 * dt_s))
-        self.alea_charge = max(-1, min(1, self.alea_charge + random.uniform(-1, 1) * 0.05 * dt_s))
         # Jour : courbe de charge type. Année : +1 à la mi-janvier, -1 à la mi-juillet
         profil = profil_journalier(self.heure)
         hiver = math.cos(2 * math.pi * (self.jour - 15) / 365)
-        saison = 0.6 + 0.2 * (1 + hiver)                    # 1 en hiver, 0,6 en été
-        self.i_charge = max(100, CHARGE_MAX * profil * saison + 50 * self.alea_charge)
+        saison = 0.8 + 0.2 * hiver                          # 1 en hiver, 0,6 en été
+        self.i_charge = CHARGE_MAX * profil * saison
         self.u_htb = U_HTB_NOMINALE + 1.0 - 2.0 * profil + 1.0 * self.alea_htb   # plus basse aux heures de pointe
         self.temperature = 12 - 9 * hiver + 4 * math.cos(2 * math.pi * (self.heure - 15) / 24)
 

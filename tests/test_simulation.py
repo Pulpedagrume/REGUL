@@ -105,6 +105,13 @@ def test_vie_reelle_hiver_plus_charge_que_ete():
     assert hiver.temperature < ete.temperature
 
 
+def test_vie_reelle_charge_suit_la_formule():
+    # Charge = 950 A x courbe type x saison, sans aléa
+    assert VieReelle(heure=19, jour=15).i_charge == 950          # pointe du soir en hiver
+    assert round(VieReelle(heure=19, jour=196).i_charge) == 570  # pointe du soir en été (x 0,6)
+    assert round(VieReelle(heure=4, jour=15).i_charge) == 428    # creux de nuit en hiver (x 0,45)
+
+
 def test_profil_journalier():
     assert profil_journalier(19) == 1.0                 # pointe du soir
     assert profil_journalier(4) < profil_journalier(9) < profil_journalier(19)   # creux, matin, soir
